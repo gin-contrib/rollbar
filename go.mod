@@ -3,7 +3,7 @@ module github.com/gin-contrib/rollbar
 go 1.26.10
 
 require (
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 	github.com/rollbar/rollbar-go v1.4.8
 	github.com/stretchr/testify v1.12.1
 )
