@@ -47,3 +47,9 @@ func main() {
   }
 }
 ```
+
+## Panics with gin v1.13.0 or later
+
+Since gin v1.13.0, `gin.Recovery()` adds the recovered panic to `c.Errors`. If you register it after `rollbar.Recovery(false)`, panics that gin recovers are now also reported to Rollbar, at `error` level.
+
+`rollbar.Recovery(true)` is not affected. Neither is registering this middleware after `gin.Default()`, as in the example above: it recovers the panic first and reports it at `critical` level.
