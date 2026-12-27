@@ -84,12 +84,12 @@ func TestRecoverySendsCustomData(t *testing.T) {
 		{
 			Level:  rollbar.CRIT,
 			Title:  "occurs panic",
-			Custom: map[string]any{"endpoint": "/?id=1"},
+			Custom: map[string]any{"endpoint": "/"},
 		},
 		{
 			Level:  rollbar.ERR,
 			Title:  "test error",
-			Custom: map[string]any{"endpoint": "/?id=1", "meta": "some data"},
+			Custom: map[string]any{"endpoint": "/", "meta": "some data"},
 		},
 	}, got)
 }

@@ -19,7 +19,7 @@ func Recovery(onlyCrashes bool) gin.HandlerFunc {
 				rollbar.Critical(
 					errors.New(fmt.Sprint(rval)),
 					3,
-					map[string]any{"endpoint": c.Request.RequestURI},
+					map[string]any{"endpoint": c.Request.URL.Path},
 				)
 				c.AbortWithStatus(http.StatusInternalServerError)
 			}
@@ -28,7 +28,7 @@ func Recovery(onlyCrashes bool) gin.HandlerFunc {
 				for _, item := range c.Errors {
 					rollbar.Error(item.Err, map[string]any{
 						"meta":     fmt.Sprint(item.Meta),
-						"endpoint": c.Request.RequestURI,
+						"endpoint": c.Request.URL.Path,
 					})
 				}
 			}
